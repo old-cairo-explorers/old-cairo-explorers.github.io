@@ -136,7 +136,41 @@ footer .big{font:400 34px/1 var(--d);color:var(--mus)}
 .street a svg{transition:transform .25s}.street a:hover svg{transform:scale(1.04)}
 .photo img{transition:transform .5s}.photo:hover img{transform:scale(1.04)}
 .art svg{animation:fl 6s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-8px)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* ---------- intro ---------- */
+#intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;cursor:pointer}
+#intro .door{position:absolute;top:0;bottom:0;width:50.5%;background:var(--bur);background-image:repeating-linear-gradient(45deg,#0000 0 22px,#ffffff0d 22px 24px),repeating-linear-gradient(-45deg,#0000 0 22px,#ffffff0d 22px 24px);animation:dl 1s cubic-bezier(.7,0,.2,1) 2.7s forwards}
+#intro .door.l{left:0;border-right:4px solid var(--mus)}
+#intro .door.r{right:0;border-left:4px solid var(--mus);animation-name:dr}
+#intro .door::after{content:"";position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--mus);box-shadow:0 0 0 4px var(--bur),0 0 0 7px var(--mus)}
+#intro .door.l::after{right:22px}#intro .door.r::after{left:22px}
+@keyframes dl{to{transform:translateX(-102%)}}@keyframes dr{to{transform:translateX(102%)}}
+#intro .ic{position:relative;text-align:center;color:var(--cream);animation:icout .45s ease 2.45s forwards;padding:0 20px}
+@keyframes icout{to{opacity:0;transform:scale(1.08)}}
+#intro .iar{font-family:'Noto Sans Arabic',sans-serif;font-weight:700;color:var(--mus);font-size:clamp(34px,6vw,64px);opacity:0;animation:iar .8s ease .1s forwards}
+@keyframes iar{from{opacity:0;letter-spacing:.4em;filter:blur(8px)}to{opacity:1;letter-spacing:0;filter:none}}
+#intro .il{display:block;overflow:hidden;line-height:.92}
+#intro .il span{display:block;font-family:Anton,Impact,sans-serif;font-size:clamp(54px,11vw,150px);transform:translateY(105%);animation:ilu .7s cubic-bezier(.2,.8,.2,1) forwards}
+#intro .i1 span{animation-delay:.55s}#intro .i2 span{animation-delay:.75s;color:var(--mus)}#intro .i3 span{animation-delay:.95s}
+@keyframes fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes ilu{to{transform:none}}
+#intro .iline{height:4px;background:var(--mus);margin:18px auto 14px;width:0;animation:iln .7s ease 1.4s forwards}
+@keyframes iln{to{width:min(420px,70vw)}}
+#intro .itag{font:700 13px 'DM Sans',sans-serif;letter-spacing:.25em;text-transform:uppercase;opacity:0;animation:fu .6s ease 1.7s forwards}
+#intro .istar{position:absolute;top:-40px;right:-30px;font-size:44px;color:var(--org);opacity:0;animation:ist 1.6s ease .9s forwards}
+@keyframes ist{0%{opacity:0;transform:rotate(-180deg) scale(.2)}60%{opacity:1}100%{opacity:1;transform:none}}
+#intro .iskip{position:absolute;right:20px;bottom:20px;z-index:2;background:none;border:2px solid var(--cream);color:var(--cream);font:700 12px 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:10px 16px;border-radius:.375rem;cursor:pointer;min-height:44px}
+#intro .iskip:hover,#intro .iskip:focus-visible{background:var(--mus);color:var(--bur);border-color:var(--mus)}
+#intro.out{animation:io .35s ease forwards}@keyframes io{to{opacity:0;visibility:hidden}}
+/* ---------- page curtain for stories & curators ---------- */
+#curtain{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;pointer-events:none;transform:translateY(0);animation:cu .75s cubic-bezier(.7,0,.2,1) .7s forwards;border-bottom:6px solid var(--ink)}
+#curtain .cn{font-family:Anton,Impact,sans-serif;font-size:clamp(90px,20vw,260px);line-height:.85;color:var(--bur);transform:scale(.6);opacity:0;animation:cn .55s cubic-bezier(.2,.8,.2,1) .05s forwards;text-align:center}
+#curtain .ct{display:block;font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(22px,3.4vw,40px);color:var(--ink);margin-top:10px;opacity:0;animation:fu .5s ease .25s forwards}
+@keyframes cn{to{transform:none;opacity:1}}
+@keyframes cu{to{transform:translateY(-101%)}}
+.ent>section:first-child .wrap>*{opacity:0;animation:fu .6s ease forwards}
+.ent>section:first-child .wrap>*:nth-child(1){animation-delay:1.05s}.ent>section:first-child .wrap>*:nth-child(2){animation-delay:1.18s}.ent>section:first-child .wrap>*:nth-child(3){animation-delay:1.31s}.ent>section:first-child .wrap>*:nth-child(4){animation-delay:1.44s}.ent>section:first-child .wrap>*:nth-child(n+5){animation-delay:1.55s}
+@media(prefers-reduced-motion:reduce){#intro,#curtain{display:none!important}.ent>section:first-child .wrap>*{opacity:1!important}*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 .cite{color:var(--teal);text-decoration:none;font-weight:600;white-space:nowrap}.cite:hover{text-decoration:underline}
 ul.refs{padding-left:0;list-style:none;margin:0;font-size:14px}ul.refs li{margin-bottom:10px;padding-left:1.5em;text-indent:-1.5em}ul.refs a{color:var(--teal);font-weight:600}
 .skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;z-index:99;background:var(--mus);padding:10px}
@@ -535,6 +569,12 @@ function render(){
  else if(V[h]&&!['story','curator'].includes(h)){html=V[h]();document.title=(PAGES.find(p=>p[0]===h)||['','Home'])[1]+' · Cairo Beyond the Monuments'}
  if(!html){html=V.home();sec='home'}
  main.innerHTML=html;
+ const oldc=document.getElementById('curtain');if(oldc)oldc.remove();main.classList.remove('ent');
+ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let cur=null;
+ if(h.startsWith('story-')){const st=STORIES.find(x=>'story-'+x.slug===h);if(st)cur=[PCOL[st.path],st.id,st.title]}
+ else if(h.startsWith('curator-')&&CBY[h.slice(8)]){const cc=CBY[h.slice(8)];cur=[cc.col,cc.name.split(' ')[0].toUpperCase(),cc.title]}
+ if(cur&&!RM&&!document.getElementById('intro')){const cd=document.createElement('div');cd.id='curtain';cd.setAttribute('aria-hidden','true');cd.style.background=cur[0];cd.innerHTML=`<div class="cn">${cur[1]}<span class="ct">${cur[2]}</span></div>`;document.body.appendChild(cd);main.classList.add('ent');cd.addEventListener('animationend',e=>{if(e.animationName==='cu')cd.remove()});setTimeout(()=>{cd.remove()},2000)}
  navl.querySelectorAll('a').forEach(a=>a.dataset.h===sec?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  nav.classList.remove('open');bg.setAttribute('aria-expanded','false');
  if(anchor){const el=document.getElementById(anchor);el&&el.scrollIntoView()}else window.scrollTo(0,0);
@@ -549,6 +589,22 @@ function render(){
 function applyFilter(f){document.querySelectorAll('#flt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));let n=0;document.querySelectorAll('#slist .st').forEach(e=>{const on=f==='all'||e.dataset.p===f;e.hidden=!on;if(on)n++});document.getElementById('cnt').textContent=n+' chapter'+(n>1?'s':'')+' in view'}
 function setupFilter(){document.querySelectorAll('#flt button').forEach(b=>b.addEventListener('click',()=>applyFilter(b.dataset.f)))}
 window.addEventListener('hashchange',render);render();
+/* ---------- intro (once per visit) ---------- */
+(function(){
+ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let seen=false;try{seen=sessionStorage.getItem('oce-intro')==='1'}catch(e){}
+ if(RM||seen)return;
+ try{sessionStorage.setItem('oce-intro','1')}catch(e){}
+ const d=document.createElement('div');d.id='intro';d.setAttribute('role','dialog');d.setAttribute('aria-label','Opening animation');
+ d.innerHTML=`<div class="door l"></div><div class="door r"></div><div class="ic"><span class="istar" aria-hidden="true">✳</span><div class="iar" lang="ar">القاهرة</div><span class="il i1"><span>CAIRO</span></span><span class="il i2"><span>BEYOND THE</span></span><span class="il i3"><span>MONUMENTS</span></span><div class="iline"></div><div class="itag">The Old Cairo Explorers · MLZ</div></div><button class="iskip" type="button">Skip intro</button>`;
+ document.body.appendChild(d);document.documentElement.style.overflow='hidden';
+ let done=false;const end=()=>{if(done)return;done=true;d.classList.add('out');document.documentElement.style.overflow='';setTimeout(()=>{d.remove();if(/^#(story|curator)-/.test(location.hash))render()},360);document.removeEventListener('keydown',kd)};
+ const kd=e=>{if(['Escape','Enter',' '].includes(e.key)){e.preventDefault();end()}};
+ d.addEventListener('click',end);document.addEventListener('keydown',kd);
+ d.querySelector(".iskip").focus({preventScroll:true});
+ setTimeout(end,3700);
+})();
+
 }
 </script>
 </body>
