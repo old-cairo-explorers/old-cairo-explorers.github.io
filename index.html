@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cairo Beyond the Monuments</title>
+<meta name="claude:search" content="A multi-page digital heritage exhibition about Al-Khalifa in Historic Cairo, with seven illustrated stories, an interactive map, course concepts, research sources and individual curator entries. Visitors browse stories by pathway, click map pins and read each curator's personal response. Bold condensed headlines, burgundy, mustard and teal colours, flat Cairo house illustrations and photographs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a lively museum exhibition, warm and confident, matching the group's existing Lovable site.
+   IDEA: an exhibition poster street, where every door opens a story.
+   PICTURE: flat Cairo house facades and an illustrated map, mixed with documentary photos.
+   COLOUR and TYPE: archival cream, deep burgundy, mustard, heritage teal, burnt orange, dusty pink; Anton + DM Sans + Instrument Serif + Noto Sans Arabic.
+   LAYOUT: burgundy header, full-width bands, hash-routed pages, burgundy footer. */
+:root{color-scheme:light;
+--cream:oklch(95.2% .015 90.2);--stone:oklch(90.6% .024 82.1);--ink:oklch(29.6% .009 67.5);
+--bur:oklch(41.2% .101 16.8);--mus:oklch(81% .146 84.1);--teal:oklch(42.3% .054 197);
+--org:oklch(63.7% .16 40.1);--pink:oklch(79.5% .08 5);--grn:oklch(75.3% .102 118.6);--muted:oklch(45% .012 67.5);
+--d:'Anton',Impact,'Noto Sans Arabic',sans-serif;--s:'DM Sans','Noto Sans Arabic',system-ui,sans-serif;--se:'Instrument Serif',Georgia,serif;--ar:'Noto Sans Arabic',sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 var(--s);overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--org);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,80px) max(5vw,18px)}
+.alt{background:var(--stone)}.dark{background:var(--bur);color:var(--cream)}.tealb{background:var(--teal);color:var(--cream)}
+h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0 0 .4em;color:var(--bur);text-wrap:balance;letter-spacing:.005em}
+.dark h1,.dark h2,.dark h3,.tealb h2,.tealb h3{color:var(--cream)}
+h1{font-size:clamp(52px,9vw,112px)}h2{font-size:clamp(34px,5vw,60px)}h3{font-size:clamp(22px,2.4vw,30px)}
+p{max-width:68ch;margin:0 0 1em}
+.eb{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--bur);margin:0 0 12px;display:block}
+.dark .eb,.tealb .eb{color:var(--mus)}
+.lead{font-size:clamp(18px,1.8vw,21px)}
+.serif{font-family:var(--se);font-style:italic}
+.ar{font-family:var(--ar)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;font:700 13px var(--s);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);background:var(--mus);color:var(--bur);border-radius:.375rem;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.t{background:var(--teal);color:var(--cream)}.btn.o{background:var(--org);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.card{background:var(--cream);border:2px solid var(--ink);border-radius:.375rem;box-shadow:6px 6px 0 var(--ink);padding:22px}
+.alt .card{background:var(--cream)}.card.s{background:var(--stone)}
+.card h3{margin-top:4px}
+a.card{text-decoration:none;display:block;transition:transform .15s,box-shadow .15s}
+a.card:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+.chip{display:inline-block;font:700 12px var(--s);letter-spacing:.04em;text-transform:uppercase;padding:5px 10px;border:1.5px solid var(--ink);border-radius:99px;background:var(--cream);text-decoration:none;margin:0 6px 6px 0}
+.chip.f{background:var(--pink)}.chip.c{background:var(--mus)}.chip.p{background:var(--grn)}
+button.chip{cursor:pointer;min-height:40px;padding:8px 14px}
+button.chip[aria-pressed=true]{background:var(--bur);color:var(--cream)}
+.photo{margin:0;border:2px solid var(--ink);background:var(--cream);box-shadow:8px 8px 0 var(--pink);border-radius:.375rem;overflow:hidden}
+.photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.photo figcaption{font-size:13px;padding:10px 12px;color:var(--muted);border-top:2px solid var(--ink)}
+.photo figcaption b{color:var(--ink)}
+.photo.tall img{aspect-ratio:3/4}
+.gal{display:grid;gap:40px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.illo-note{font-size:12px;color:var(--muted);margin-top:8px}
+.sticker{position:absolute;font:800 11px var(--s);letter-spacing:.06em;text-transform:uppercase;text-align:center;z-index:2}
+.sticker.circ{width:110px;height:110px;border:2px dashed var(--bur);border-radius:50%;display:grid;place-items:center;padding:14px;color:var(--bur);background:var(--cream);transform:rotate(-12deg)}
+.sticker.tag{background:var(--mus);border:2px solid var(--ink);padding:8px 10px;transform:rotate(8deg);box-shadow:3px 3px 0 var(--ink)}
+.vert{position:absolute;writing-mode:vertical-rl;background:var(--teal);color:var(--cream);font:700 20px var(--ar);padding:14px 8px;border-radius:4px;z-index:2}
+.quote{font-family:var(--se);font-style:italic;font-size:clamp(26px,3.4vw,42px);line-height:1.15;color:var(--bur);max-width:28ch;margin:0}
+.dark .quote{color:var(--mus)}
+.box{border-left:6px solid var(--mus);background:var(--stone);padding:16px 20px;border-radius:0 .375rem .375rem 0;margin:0 0 18px}
+.box.t{border-color:var(--teal)}.box.o{border-color:var(--org)}
+.num{font-family:var(--d);font-size:clamp(60px,8vw,110px);line-height:.85;color:var(--org);opacity:.9}
+/* header */
+header{position:sticky;top:0;z-index:50;background:var(--bur);color:var(--cream)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,18px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--cream)}
+.logo b{font:400 22px/0.9 var(--d);letter-spacing:.02em}
+.logo span{font:700 18px var(--ar);color:var(--mus)}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:2px 4px;margin:0;padding:0}
+nav a{display:block;padding:10px 9px;font:700 12px var(--s);letter-spacing:.07em;text-transform:uppercase;text-decoration:none;color:var(--cream);border-bottom:2px solid transparent}
+nav a[aria-current=page]{border-color:var(--mus);color:var(--mus)}
+nav a:hover{color:var(--mus)}
+.burger{display:none;width:46px;height:46px;background:var(--mus);border:2px solid var(--ink);border-radius:.375rem;cursor:pointer;color:var(--bur);font:800 22px var(--s)}
+@media(max-width:980px){.burger{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bur);padding:10px max(5vw,18px) 18px;border-top:2px solid var(--mus)}nav.open{display:block}nav ul{flex-direction:column}nav a{font-size:15px;padding:12px 4px}}
+/* marquee */
+.marq{background:var(--mus);border-block:2px solid var(--ink);overflow:hidden;white-space:nowrap}
+.marq div{display:inline-block;padding:12px 0;font:400 22px var(--d);color:var(--bur);letter-spacing:.03em;animation:m 40s linear infinite}
+@keyframes m{to{transform:translateX(-50%)}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:30px;align-items:center}
+.hero h1{font-size:clamp(56px,9.5vw,128px);line-height:.92;margin:6px 0 16px}
+.hero h1 .s2{display:block;color:var(--teal);font-size:.62em}
+.pill{display:inline-block;background:var(--bur);color:var(--cream);font:800 12px var(--s);letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;margin-bottom:12px}
+.art{position:relative;min-height:300px}
+.art svg{width:100%;height:auto}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.art{max-width:460px;margin:0 auto;width:100%}}
+/* street */
+.street{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;border-bottom:8px solid var(--ink);padding-top:30px}
+.street a{display:block;text-decoration:none;text-align:center;transition:transform .2s}
+.street a:hover{transform:translateY(-8px)}
+.street .n{font:400 26px var(--d);color:var(--bur)}
+.street small{display:block;font-size:12px;font-weight:700;line-height:1.25;padding:4px 2px 10px;min-height:46px}
+@media(max-width:760px){.street{grid-template-columns:repeat(4,minmax(0,1fr));border:0}.street a{border-bottom:6px solid var(--ink)}}
+/* story list */
+.st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(28px,4vw,56px) 0;border-top:2px solid var(--ink)}
+.st:nth-child(even) .st-img{order:2}
+@media(max-width:820px){.st{grid-template-columns:1fr}.st:nth-child(even) .st-img{order:0}}
+.st .q{font-family:var(--se);font-style:italic;font-size:24px;color:var(--teal);margin:-4px 0 12px;line-height:1.2}
+.meta{font:800 12px var(--s);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+/* detail */
+.dt{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(22px,4vw,56px)}
+@media(max-width:860px){.dt{grid-template-columns:1fr}}
+.pn{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:20px;margin-top:30px}
+.pn a{font-weight:700;text-decoration:none;max-width:45%}
+.pn a span{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+/* map */
+.mapw{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.mapw{grid-template-columns:1fr}}
+.mapw svg{width:100%;height:auto;border:2px solid var(--ink);border-radius:.375rem;background:var(--cream);box-shadow:8px 8px 0 var(--ink)}
+.pin{cursor:pointer}.pin:focus{outline:none}.pin:focus circle,.pin:hover circle{stroke:var(--org);stroke-width:5}
+.legend span{display:inline-flex;align-items:center;gap:6px;margin:0 14px 8px 0;font-size:14px;font-weight:600}
+.legend i{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);display:inline-block}
+ul.src{padding-left:0;list-style:none;columns:2 340px;column-gap:40px}
+ul.src li{padding-left:2em;text-indent:-2em;break-inside:avoid;padding:8px 0;border-bottom:1px solid color-mix(in oklch,var(--ink) 25%,transparent);font-size:15px}
+ul.src b{color:var(--bur);margin-right:6px}
+/* footer */
+footer{background:var(--bur);color:var(--cream);padding:48px max(5vw,18px) 30px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:26px}
+footer a{color:var(--cream);text-decoration:none;display:block;padding:4px 0}
+footer a:hover{color:var(--mus)}
+footer .big{font:400 34px/1 var(--d);color:var(--mus)}
+.fade{animation:f .5s ease both}@keyframes f{from{opacity:0;transform:translateY(12px)}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+.sticker.circ{animation:spin 18s linear infinite}@keyframes spin{to{transform:rotate(348deg)}}
+.sticker.tag{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:rotate(4deg) translateY(-6px)}}
+.street a svg{transition:transform .25s}.street a:hover svg{transform:scale(1.04)}
+.photo img{transition:transform .5s}.photo:hover img{transform:scale(1.04)}
+.art svg{animation:fl 6s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.cite{color:var(--teal);text-decoration:none;font-weight:600;white-space:nowrap}.cite:hover{text-decoration:underline}
+ul.refs{padding-left:0;list-style:none;margin:0;font-size:14px}ul.refs li{margin-bottom:10px;padding-left:1.5em;text-indent:-1.5em}ul.refs a{color:var(--teal);font-weight:600}
+.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;z-index:99;background:var(--mus);padding:10px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="hd">
+    <a class="logo" href="#home" aria-label="Cairo Beyond the Monuments, home"><b>CAIRO<br>BEYOND</b><span>القاهرة</span></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Open menu">☰</button>
+    <nav id="nav" aria-label="Main"><ul id="navl"></ul></nav>
+  </div>
+</header>
+<main id="main" tabindex="-1"><div class="band"><p>Loading the exhibition…</p></div></main>
+<footer>
+  <div class="wrap">
+    <div><div class="big">CAIRO IS STILL<br>BEING WRITTEN ✳</div><p style="margin-top:14px">A living archive of people, practices and places in Al-Khalifa.</p></div>
+    <div><span class="eb">Explore</span><div id="fnav"></div></div>
+    <div><span class="eb">MLZ curators</span><a href="#curator-leila">Leila Abozeina</a><a href="#curator-mohra">Mohra Sallam</a><a href="#curator-zeina">Zeina Ahmed</a><p style="margin-top:12px;font-size:14px">Instructor: Dr. Yara Ashour</p></div>
+    <div><span class="eb">Credits</span><a href="#research">Sources &amp; credits</a><p style="font-size:14px">All photographs: Source: Authors (Old Cairo Explorers, MLZ). Drawings are interpretive illustrations, not site photographs.</p></div>
+  </div>
+</footer>
+<script>
+{
+const IMG = n => 'images/' + n + '.jpg';
+const PAGES = [['home','Home'],['curatorial','Curatorial'],['stories','Stories'],['gallery','Gallery'],['map','Map'],['concepts','Concepts'],['curators','Curators'],['research','Research'],['about','About']];
+const PATH = {faith:['Faith & Memory','f'],craft:['Craft & Learning','c'],places:['Places in Use','p']};
+const PCOL = {faith:'var(--pink)',craft:'var(--mus)',places:'var(--grn)'};
+
+const REFS = {
+ adel:['Adel, M. (n.d.). <i>Mawlid al-Sayyida Sukayna</i> [Source from the group\'s curatorial research].',''],
+ abdelkader:['Abdelkader, O. A. (2020). <i>Participatory conservation in Historic Cairo: Al-Khalifa</i> [Master\'s thesis, The American University in Cairo].',''],
+ abdelsalam:['Abdelsalam, D. E. (2025). Heritage through local lenses. Egypt Exploration Society.',''],
+ amin:['Amin, S. (2023, September 7). Egypt is killing the history of its City of the Dead. Atlantic Council MENASource.','https://www.atlanticcouncil.org/blogs/menasource/egypt-city-of-the-dead/'],
+ atharGW:['Athar Lina. (n.d.-a). Athar Lina groundwater project.','https://atharlina.com/projects/athar-lina-groundwater-project/'],
+ atharPark:['Athar Lina. (n.d.-b). Al-Khalifa park.','https://atharlina.com/projects/alkhalifa-park/'],
+ atharSaliba:['Athar Lina. (n.d.-c). Al-Saliba house rehabilitation project.','https://atharlina.com/projects/al-saliba-house-rehabilitation-project/'],
+ elaref:['El-Aref, N. (2021, April 23). Al-Shafei mausoleum reopens. Ahram Online.','https://english.ahram.org.eg/News/409644.aspx'],
+ elbarbary:['El-Barbary, M., Ikeda, Y., & Uekita, Y. (2025). Sense of place and conservation intentions in Historic Cairo.',''],
+ elkadi:['El Kadi, G., & Bonnamy, A. (2007). <i>Architecture for the dead: Cairo\'s medieval necropolis</i>. The American University in Cairo Press.','https://www.editions.ird.fr/produit/584/9789774160745/architecture-for-the-dead'],
+ ibrashy:['al-Ibrashy, M. (2021). Heritage in the street: Megawra | BEC\'s Athar Lina initiative in Historic Cairo. <i>The Journal of Public Space, 6</i>(1), 241–256. https://doi.org/10.32891/jps.v6i1.1462','https://www.journalpublicspace.org/index.php/jps/article/view/1462'],
+ lefebvre:['Lefebvre, H. (1991). <i>The production of space</i> (D. Nicholson-Smith, Trans.). Blackwell.',''],
+ makary:['Makary, M. (2022, November 23). Athar Lina: Promoting cultural heritage at al-Khalifa neighborhood. Egyptian Streets.','https://egyptianstreets.com/2022/11/23/athar-lina-promoting-cultural-heritage-at-al-khalifa-neighborhood/'],
+ metwally:['Metwally, M. (2022, March 18). Women quilt for Hattaba in Egypt. Landscapes of Hope.','https://landscapesofhope.org/daysofhopeinegypt'],
+ rashidy:['Al-Rashidy, S. (2021). <i>Al-Saliba house</i> [Source from the group\'s curatorial research].',''],
+ sabbour:['Sabbour, F. A. (2020). <i>Ahmad Sha\'ban: Pearl-inlay workshop</i> (L. Emad, Trans.) [Published interview].',''],
+ unesco:['UNESCO World Heritage Centre. (n.d.). Historic Cairo.','https://whc.unesco.org/en/list/89/'],
+ unesco2003:['UNESCO. (2003). <i>Convention for the safeguarding of the intangible cultural heritage</i>.','https://ich.unesco.org/en/convention'],
+ w3c:['W3C Web Accessibility Initiative. (n.d.). Understanding SC 1.4.3: Contrast (minimum); Images tutorial.','https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html']
+};
+const RL={"adel": "Adel, n.d.", "abdelkader": "Abdelkader, 2020", "abdelsalam": "Abdelsalam, 2025", "amin": "Amin, 2023", "atharGW": "Athar Lina, n.d.-a", "atharPark": "Athar Lina, n.d.-b", "atharSaliba": "Athar Lina, n.d.-c", "elaref": "El-Aref, 2021", "elbarbary": "El-Barbary et al., 2025", "elkadi": "El Kadi & Bonnamy, 2007", "ibrashy": "al-Ibrashy, 2021", "lefebvre": "Lefebvre, 1991", "makary": "Makary, 2022", "metwally": "Metwally, 2022", "rashidy": "Al-Rashidy, 2021", "sabbour": "Sabbour, 2020", "unesco": "UNESCO World Heritage Centre, n.d.", "unesco2003": "UNESCO, 2003", "w3c": "W3C, n.d."};
+const cite = k => `<a class="cite" href="#research">(${RL[k]})</a>`;
+
+const STORIES = [
+ {id:'01',slug:'shafii-mausoleum',title:"Al-Imam al-Shafi'i Mausoleum",sub:'A Building with Several Histories',area:"Al-Imam al-Shafi'i Cemetery",path:'faith',
+  img:'shafii-dome',cap:"The dome of Al-Imam al-Shafi'i Mausoleum",
+  sum:'One of the largest domed mausoleums in Egypt, and a building whose layers were only revealed by a five-year conservation project.',
+  story:[
+   `The jurist Muhammad ibn Idris al-Shafi'i, founder of one of the four Sunni schools of law, was buried in the Southern Cemetery in the early ninth century, and his tomb has drawn visitors ever since ${cite('elkadi')}. The building we see today is attributed to the Ayyubid sultan al-Kamil, who built it after burying his mother there in 1211, replacing an earlier Fatimid shrine. Its wooden dome is about 17 metres across, the largest of its kind in Egypt ${cite('elaref')}.`,
+   `Inside, the carved wooden cenotaph over al-Shafi'i's grave is older than the dome itself. It was commissioned under Salah al-Din in 1178–79 and is signed by its carpenter, making it one of the finest surviving pieces of Ayyubid woodwork ${cite('elaref')}.`,
+   `Between 2016 and 2021 the mausoleum was conserved by Megawra under the Athar Lina initiative, directed by May al-Ibrashy and supervised by the Ministry of Tourism and Antiquities. The team treated floor subsidence, salt damage, roof leaks and failing stucco. Excavation uncovered the remains of a Fatimid dome that no historical text had mentioned, along with inscription panels hidden behind later additions ${cite('elaref')}.`,
+   `The building's meaning is not only architectural. Egyptians have long written letters to al-Shafi'i, whom they saw as a judge, asking for help with disputes and injustice, and some left personal belongings at the tomb ${cite('elaref')}. A planned visitor centre is designed to display the finds and tell the site's story to the public ${cite('elaref')}.`],
+  analysis:`The mausoleum shows that "restoration" can add history rather than freeze it: conservation work produced new knowledge (the Fatimid dome) and reconnected the shrine to living devotion. It also raises a curatorial question for us. The letters are evidence of popular faith, but they are private, so we describe the practice and do not reproduce them.`,
+  key:['1211 · 2016–2021','Ayyubid mausoleum built by al-Kamil; conserved and reopened after five years of work.'],
+  q:"What do the shrine and the messages associated with it reveal about people's hopes?",
+  concepts:['conservation','collective-memory','living-heritage'],
+  field:'Photograph permitted details and speak to a guide or custodian. Attribute devotional practices, and do not reproduce private letters.',
+  refs:['elaref','elkadi','ibrashy'],curator:'leila'},
+ {id:'02',slug:'al-qarafa',title:'Al-Qarafa',sub:'One Landscape, Different Meanings',area:"Al-Imam al-Shafi'i Cemetery",path:'faith',
+  img:'shafii-qarafa-cemetery',cap:"Al-Qarafa, the cemetery landscape around the Shafi'i dome",
+  sum:'Burial ground, home, workplace and pilgrimage route: a landscape now reshaped by road building.',
+  story:[
+   `The Southern Cemetery, or Qarafa al-Kubra, is Cairo's oldest necropolis. Its origins go back to the founding of Fustat in 642, and it stretches from the foot of the Citadel southward ${cite('elkadi')}. UNESCO includes the Imam al-Shafi'i necropolis within the Historic Cairo World Heritage property ${cite('unesco')}.`,
+   `El Kadi and Bonnamy (2007) show that the cemetery has never been only for the dead. From the late nineteenth century, housing shortages and rural migration led more people to settle there. Most residents of the cemetery districts live in ordinary working-class housing rather than inside tombs, and families keep visiting their dead ${cite('elkadi')}.`,
+   `Since 2020 the landscape has been cut by new roads and flyovers. Commentators reported in 2023 that around 2,000 tombs were earmarked for demolition, that families were asked to move relatives' remains from the Imam al-Shafi'i cemeteries, and that demolitions there were paused in September 2023 after public outcry ${cite('amin')}. UNESCO lists urban growth and infrastructure among the pressures on Historic Cairo ${cite('unesco')}.`],
+  analysis:`For a resident, Al-Qarafa is home and work; for a visitor, a place of prayer and family memory; for planners, land in the way of traffic. Our archive does not resolve these meanings. It records them side by side and asks whose meaning decides what is protected when roads and graves compete for the same ground.`,
+  key:['642 · 2020–2023','Origins with Fustat; recent road projects and demolitions.'],
+  q:'How does the same place mean different things to a resident, visitor or caretaker?',
+  concepts:['place-attachment','social-production','collective-memory'],
+  field:'Record paths and inscriptions respectfully. Seek permission for portraits, interiors and personal accounts.',
+  refs:['elkadi','unesco','amin'],curator:'leila'},
+ {id:'03',slug:'sukayna-mawlid',title:"Al-Sayyida Sukayna's Mawlid",sub:'Who Makes a Celebration Happen?',area:'Al-Khalifa Street',path:'faith',
+  img:'sukayna-mawlid-street',cap:'A street near the shrine of Al-Sayyida Sukayna',img2:'khalifa-alley',cap2:'An alley strung with festival decorations',
+  sum:'A saint\'s birthday festival built by neighbours: food, money, light, sound and traffic control.',
+  story:[
+   `Al-Khalifa Street passes the shrines of several women of the Prophet's family, including Sayyida Sukayna, Sayyida Ruqayya and Sayyida Nafisa. A mawlid is the annual festival marking a holy person's birthday.`,
+   `According to the account gathered in our research, Sayyida Sukayna's mawlid depends on collective labour. Neighbours prepare and distribute food and drinks, contribute money, put up tents and lights, host vendors and devotional chanting, and even manage the movement of cars through the street ${cite('adel')}.`,
+   `This kind of practice is what UNESCO calls intangible cultural heritage: practices and knowledge that communities recreate from generation to generation and that give them a sense of identity and continuity ${cite('unesco2003')}.`],
+  analysis:`The mawlid shows that heritage is produced by people, not only kept in buildings. The shrine provides the occasion, but neighbours produce the festival space itself, which is exactly Lefebvre's point that space is socially produced ${cite('lefebvre')}. Because festival dates and practices change, this story needs dated photographs and local verification.`,
+  key:['Annual','A street festival organised largely by residents.'],
+  q:'Who provides the space, labour and resources, and what has changed?',
+  concepts:['intangible-heritage','social-production'],
+  field:'Compare ordinary-day streets with dated festival images. Verify festival dates locally and attribute the shrine\'s religious association.',
+  refs:['adel','unesco2003','lefebvre'],curator:null},
+ {id:'04',slug:'pearl-inlay',title:"Ahmad Sha'ban's Pearl-Inlay Craft",sub:'The Workshop Next Door',area:'Al-Hattaba',path:'craft',
+  img:'pearl-inlay-workshop',cap:'Hands at work on mother-of-pearl inlay',
+  sum:'How a craft is learned from neighbours and changes its materials without losing its meaning.',
+  story:[
+   `In a published 2020 interview, Ahmad Sha'ban, a craftsman from al-Hattaba, describes first encountering mother-of-pearl inlay as a child, through a workshop near his home in Sabtiyya ${cite('sabbour')}.`,
+   `He did not inherit the craft from his family; he learned it from other craftsmen. As his work developed, he introduced newer materials such as acrylic and copper alongside the established techniques ${cite('sabbour')}.`,
+   `Craft knowledge exchange is one of Athar Lina's programmes in al-Khalifa, connecting local craftspeople with designers from inside and outside the area ${cite('makary')}, and the initiative treats heritage as a source of income, not only of memory ${cite('ibrashy')}.`],
+  analysis:`Sha'ban's story challenges the idea that "authentic" craft must stay unchanged. The skill survives because it adapts to new materials and markets. This is living heritage in practice, and it suggests that supporting artisans' livelihoods may protect a craft more effectively than freezing its forms.`,
+  key:['2020','Published interview by Farah Adly Sabbour, translated by Lamma Emad.'],
+  q:'Can a craft stay meaningful while its materials and markets change?',
+  concepts:['intangible-heritage','living-heritage'],
+  field:'Record tools and stages of making, with permission.',
+  refs:['sabbour','makary','ibrashy'],curator:'mohra'},
+ {id:'05',slug:'women-quilt',title:'Women Quilt for Al-Hattaba',sub:"Who Gets to Tell a Neighbourhood's History?",area:'Al-Hattaba',path:'craft',
+  img:'women-quilt-hattaba',cap:'Women working together on the al-Hattaba quilt',img2:'khiyamiyya-handwork',cap2:'Khiyamiyya appliqué handwork',
+  sum:'A neighbourhood under threat of demolition answered with a quilt of its own history.',
+  story:[
+   `Al-Hattaba sits directly below the Citadel of Salah al-Din. Official narratives have described it as an informal area encroaching on the Citadel that should be removed ${cite('metwally')}.`,
+   `In response, Megawra and the Built Environment Collective worked with women from the neighbourhood on a khiyamiyya (appliqué patchwork) quilt telling al-Hattaba's history from their own perspective. Khiyamiyya was chosen because many local women already work in the craft. Five women took part in a core workshop held on a rooftop, with textile designer Maya Gowaily and khiyamiyya artisan Hany Abdel Kader ${cite('metwally')}.`,
+   `A community day followed, with residents, artists and decision-makers quilting together, a neighbourhood tour of about 40 people and children's activities. A short film by Ahmad Abu'l-Fadl documented the process. The quilt was hung during the "Spend the Day in al-Khalifa 7" event, attended by about 100 people ${cite('metwally')}.`],
+  analysis:`The quilt is both an artwork and an argument. It presents al-Hattaba as a historic community in a long relationship with the Citadel, not as an encroachment. It shows how participatory heritage can shift who writes history: here the women chose which memories to stitch. Whether it changed official policy is not recorded in our sources, so we present it as advocacy, not as a proven outcome.`,
+  key:['2019–2020','Participatory workshops, community day and film.'],
+  q:'Which memories and places did participants choose, and why?',
+  concepts:['collective-memory','intangible-heritage','social-production'],
+  field:'Collect permission-cleared details and participant explanations. Verify the quilt\'s present location and link the project film.',
+  refs:['metwally','abdelsalam'],curator:'mohra'},
+ {id:'06',slug:'heritage-park',title:'Al-Khalifa Heritage & Environment Park',sub:'From Water Damage to Neighbourhood Resource',area:'Al-Khalifa Street',path:'places',
+  img:'khalifa-heritage-park',cap:'Planting and paths in the Al-Khalifa Heritage & Environment Park',
+  sum:'Water that was destroying two medieval domes now waters a neighbourhood park.',
+  story:[
+   `UNESCO names a rising underground water level as one of the threats to Historic Cairo ${cite('unesco')}. Between 2016 and 2018, Athar Lina's groundwater project brought together architects, conservators and water specialists to study the problem in al-Khalifa and to test ways of reusing pumped-out water for irrigation and cleaning ${cite('atharGW')}.`,
+   `The result is al-Khalifa Park. Its irrigation system reuses groundwater that was flooding the al-Ashraf Khalil and Fatima Khatun domes ${cite('atharPark')}. The 3,000 m² park, implemented in 2021, uses more than 70% groundwater and subsurface water for irrigation ${cite('atharGW')}.`,
+   `Needs assessments, field surveys and participatory workshops identified women and children as the main users. The built southern section has a playground, green space with urban farming, an open theatre and murals about al-Khalifa's history and the irrigation system; a northern section with shops, a women's sports area and a kindergarten is planned ${cite('atharPark')}.`],
+  analysis:`The park turns a conservation problem into a public good. Instead of separating "monument care" from "community needs", the same water system serves both. The distinction between built and planned features matters, so we only describe the southern section as existing.`,
+  key:['2016–2021','Groundwater research (2016–18); park implemented 2021.'],
+  q:'How can caring for historic fabric support neighbourhood needs?',
+  concepts:['conservation','adaptive-reuse','social-production'],flow:['Domes','Groundwater','Park'],
+  field:'Record present park conditions and use. Distinguish implemented features from planned ones.',
+  refs:['atharPark','atharGW','unesco','abdelkader'],curator:'zeina'},
+ {id:'07',slug:'saliba-house',title:'Al-Saliba House',sub:'How Does an Old House Remain Useful?',area:'Al-Saliba Street',path:'places',
+  img:'saliba-house-courtyard',cap:'The courtyard of Al-Saliba House',
+  sum:'A nineteenth-century courtyard house repaired and given new uses, with its old cistern back at work.',
+  story:[
+   `Al-Saliba House is a late nineteenth-century residence on al-Saliba Street, opposite the Sabil of Umm 'Abbas. Its structural problems were mostly caused by water damage and the loss of cohesion in its upper floors ${cite('atharSaliba')}.`,
+   `Between July 2018 and July 2019 it was rehabilitated as a private commission. It now holds an office and cultural space for Athar Lina, plus homes for Athar Lina and the owners; the roof garden, a flat and a 40 m² qa'a can be rented ${cite('atharSaliba')}.`,
+   `A historic cistern beneath the courtyard collects water that now irrigates the roof garden ${cite('atharSaliba')}.`],
+  analysis:`Al-Saliba House is adaptive reuse at domestic scale: the building keeps its courtyard, qa'a and cistern while gaining new uses that pay for its upkeep. It suggests that a historic house survives best when people still live and work in it.`,
+  key:['2018–2019','Rehabilitation of a late nineteenth-century courtyard house.'],
+  q:'Which parts of a home carry its identity when its use changes?',
+  concepts:['adaptive-reuse','conservation','place-attachment'],flow:['Historic house','Rehabilitation','Roof garden'],
+  field:'Document thresholds, retained features and present activities. Confirm access and speak to a user or project representative.',
+  refs:['atharSaliba','rashidy'],curator:'zeina'}
+];
+
+const CONCEPTS = [
+ ['living-heritage','Living heritage','Heritage that is still practised, used and passed on, rather than only preserved.'],
+ ['intangible-heritage','Intangible heritage','Practices, knowledge and skills that communities recreate across generations (UNESCO, 2003).'],
+ ['collective-memory','Collective memory','Shared, sometimes differing, understandings of the past held by a group.'],
+ ['place-attachment','Place attachment','Emotional bonds and identity connected to particular places.'],
+ ['social-production','Social production of space','Space is made by activities, relationships and power, not only by design (Lefebvre, 1991).'],
+ ['conservation','Conservation','Protecting significant fabric and values while managing change.'],
+ ['adaptive-reuse','Adaptive reuse','New or additional uses that keep a building\'s significant features.']
+];
+const CN = Object.fromEntries(CONCEPTS.map(c=>[c[0],c[1]]));
+
+const CURATORS = [
+ {id:'leila',name:'Leila Abozeina',title:'The City That Visits Its Dead',focus:"Al-Imam al-Shafi'i Mausoleum and Al-Qarafa",imgs:[['shafii-qarafa-cemetery','Al-Qarafa cemetery landscape'],['shafii-dome',"The Shafi'i dome"]],
+  concepts:['collective-memory','place-attachment','living-heritage'],stories:['01','02'],col:'var(--pink)',
+  resp:[`Most visitors meet Al-Qarafa as a backdrop to famous domes. Looking closer, it is a landscape still in daily use. Families visit graves, caretakers maintain tombs, and many people live and work beside them ${cite('elkadi')}.`,
+   `The Shafi'i Mausoleum shows this layering clearly. Conservation between 2016 and 2021 uncovered a Fatimid dome that no text recorded, beneath the Ayyubid building of 1211, and people have long sent letters to al-Shafi'i asking for justice ${cite('elaref')}. The building's value is not only its age. It is the hope people keep bringing to it.`],
+  look:[`The same place means different things to a resident, a visitor and a caretaker. El Kadi and Bonnamy (2007) show that the cemetery is architecture, home and memory at once, so I avoided treating its residents as one community.`,
+   `The recent road projects make this urgent. When around 2,000 tombs were reported as earmarked for demolition, families were asked to move their relatives' remains, and the people who live and work among the tombs faced displacement ${cite('amin')}.`,
+   `The mausoleum itself carries several dates at once. Its cenotaph dates to 1178–79, the building was commissioned by the Ayyubid sultan al-Kamil in 1211, and its wooden dome rises about 17 metres ${cite('elaref')}. The recent conservation was carried out by Megawra's Athar Lina initiative under the direction of May al-Ibrashy ${cite('elaref')}. For me, this is the clearest proof that a monument is never a single moment: every repair, burial and visit adds a layer.`,
+   `UNESCO inscribed Historic Cairo under criteria (i), (v) and (vi), and lists rising groundwater among its threats ${cite('unesco')}. Demolitions at the Imam al-Shafi'i cemetery were paused on 2 September 2023 ${cite('amin')}, but a pause does not settle the larger question my entry asks: who decides which parts of the necropolis count as heritage, and whether the living people of the cemetery are part of it.`],
+  why:'If heritage is measured only by monuments, the people who keep this landscape meaningful disappear from the record.',
+  refs:['elaref','elkadi','amin','unesco']},
+ {id:'mohra',name:'Mohra Sallam',title:"Who Stitches the Neighbourhood's Story?",focus:'Women Quilt for al-Hattaba and the khiyamiyya tradition',imgs:[['women-quilt-hattaba','Women making the al-Hattaba quilt'],['khiyamiyya-handwork','Khiyamiyya handwork'],['pearl-inlay-workshop','Pearl-inlay workshop']],
+  concepts:['intangible-heritage','collective-memory','social-production'],stories:['05','04'],col:'var(--mus)',
+  resp:[`Histories of Cairo are usually written about buildings and by experts. In al-Hattaba, a neighbourhood officially described as an encroachment on the Citadel, women answered with a khiyamiyya quilt of their own history ${cite('metwally')}.`,
+   `I see this as heritage kept alive twice: a traditional craft is practised, and the people who live in the place decide what is worth remembering. UNESCO's definition of intangible heritage centres exactly this, the community's own sense of identity and continuity ${cite('unesco2003')}.`],
+  look:[`Which places and memories the women chose to stitch, and which they left out. The project worked through a rooftop workshop with five women, a designer and a khiyamiyya artisan, then a community day where neighbours and decision-makers quilted together ${cite('metwally')}.`,
+   `Placing the quilt beside Ahmad Sha'ban's pearl-inlay workshop shows that craft knowledge also moves between neighbours, not only within families, and can change materials without losing meaning ${cite('sabbour')}.`,
+   `The people behind the quilt shape how I read it. The project brought together designer Maya Gowaily, khiyamiyya artisan Hany Abdel Kader and filmmaker Ahmad Abu'l-Fadl, and the finished quilt was hung at "Spend the Day in al-Khalifa 7" ${cite('metwally')}. That event belongs to Athar Lina, the community initiative founded in 2012 ${cite('makary')}, whose work ties conservation to the life of the street ${cite('ibrashy')}.`,
+   `Abdelsalam (2025) offers a method that fits this case: asking women how they see heritage through photo discussion and collage mapping. Both projects treat women as holders of knowledge about their neighbourhood, not as an audience for experts. On our own fieldwork we photographed a mural of a woman's face painted beside the district's domes, a public wall making the same argument. For me, the quilt is itself an archive: it holds a version of al-Hattaba's history that official descriptions of the area leave out, written in thread by the people who live there.`],
+  why:'An archive should ask whose voices are harder to hear. Participatory projects like this one let residents author their own heritage.',
+  refs:['metwally','sabbour','unesco2003','abdelsalam','makary','ibrashy']},
+ {id:'zeina',name:'Zeina Ahmed',title:'Restoring Without Replacing',focus:'Al-Saliba House and the Al-Khalifa Heritage & Environment Park',imgs:[['saliba-house-courtyard','Courtyard of Al-Saliba House'],['khalifa-heritage-park','Al-Khalifa Heritage & Environment Park'],['fieldwork-under-trees','Shade and planting on our fieldwork route']],
+  concepts:['adaptive-reuse','conservation','place-attachment'],stories:['07','06'],col:'var(--grn)',
+  resp:[`Restoration is often imagined as freezing a building in the past. Al-Saliba House shows another way. This late nineteenth-century house was repaired in 2018–19 after water damage and now holds offices, a cultural space and homes, with its historic cistern watering a roof garden ${cite('atharSaliba')}.`,
+   `Nearby, groundwater that was damaging the al-Ashraf Khalil and Fatima Khatun domes is reused to irrigate a park designed with local women and children ${cite('atharPark')}.`],
+  look:[`Which parts of a home carry its identity when its use changes: thresholds, the courtyard, the qa'a, the cistern. In both projects, caring for historic fabric and meeting neighbourhood needs turned out to be the same task.`,
+   `The park uses more than 70% groundwater for irrigation ${cite('atharGW')}, turning one of the main threats UNESCO lists for Historic Cairo, rising groundwater ${cite('unesco')}, into a resource.`,
+   `The dates show how slow this kind of care is. Athar Lina studied the groundwater problem from 2016 to 2018, and the 3,000 m² park was implemented in 2021 ${cite('atharGW')}. Al-Saliba House, opposite the Sabil of Umm 'Abbas, was rehabilitated between July 2018 and July 2019 ${cite('atharSaliba')}. Neither project replaced what was there. Both added a new use to an old place.`,
+   `Abdelkader (2020) studies participatory conservation in al-Khalifa and links it to community empowerment and local economic activity. El-Barbary et al. (2025), drawing on more than 200 questionnaires, connect people's sense of place with their intention to support conservation. The shaded paths and planting we walked through during fieldwork suggested the same idea at a small scale: a place people want to stay in is a place they are more likely to protect. Adaptive reuse, seen this way, is not a compromise between heritage and development. It is a way of letting heritage do useful work in the present, so that residents have a reason to keep it.`],
+  why:'Progress does not have to replace the past. These projects show heritage shaping the city\'s future.',
+  refs:['atharSaliba','atharPark','atharGW','unesco','ibrashy','abdelkader','elbarbary']}
+];
+const SBY = Object.fromEntries(STORIES.map(s=>[s.id,s]));
+const CBY = Object.fromEntries(CURATORS.map(c=>[c.id,c]));
+
+const credit = n => 'Source: Authors';
+const GALLERY = [
+ ['fieldwork-garden-path','Walking in, not looking at','The Old Cairo Explorers walking a planted path during fieldwork in Al-Khalifa.',"We chose to move through the district on foot. The exhibition argues that heritage lives in everyday use, and that claim can only be tested at street level, among the people and paths that use it."],
+ ['alashraf-street-gate','Gateway to Al-Ashraf Street','A carved arch carries the street name, شارع الأشراف, with apartment blocks and wooden balconies behind.',"The gate frames the overlap this exhibition is about: a historic district that is also a crowded, lived-in residential neighbourhood. Monument and home sit in the same view."],
+ ['mashrabiya-facade','Mashrabiya above a working street','A projecting wooden mashrabiya on an older facade, above shopfronts and a passing motorcycle.',"The historic and the everyday share one street. Nothing here is fenced off as a museum piece, which is the condition the Al-Saliba House story explores: how an old building stays useful."],
+ ['old-wooden-door','A door worth stopping for','A tall carved double door under a fanlight, set in a weathered, once-painted facade.',"Our curatorial statement asks visitors to notice overlooked architectural details. Doors like this are easy to walk past, and they record craft, ownership and decay in one surface."],
+ ['window-grille-courtyard','Looking into the courtyard','A visitor in silhouette at a wooden window grille, looking into a stone courtyard.',"The grille decides what can be seen and from where. It became our picture of what an archive does: it frames a view, and the curator chooses where the visitor stands."],
+ ['mural-blue-domes','Domes painted among palms','A blue wall painted with domes and minarets, half hidden behind palms and planting.',"Whoever painted it chose the district's skyline as its subject. Here the monuments are not only buildings but also an image the neighbourhood uses to represent itself."],
+ ['mural-yellow-wall','A face beside the domes','A black-and-white mural on a yellow wall: a woman\'s face, a cluster of domes, and birds between them.',"Placing a person next to the monuments makes the same point as our curators\' entries: Cairo\'s heritage is people as well as stone."],
+ ['fieldwork-under-trees','Under the trees','Students walking single file beneath dense trees and climbing plants.',"Green spaces change how a dense historic district is experienced, as somewhere to pause rather than only pass through. This links to the Heritage &amp; Environment Park story."]
+];
+
+/* ---------- drawings ---------- */
+const house = () => `<svg viewBox="0 0 430 450" role="img" aria-label="Illustration of a Cairo house facade with arched windows, a tall arched doorway and mashrabiya panels">
+<defs><pattern id="st" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="var(--mus)"/><rect width="6" height="12" fill="var(--org)"/></pattern></defs>
+<path d="M60 420V178h46v-44h62V92h84V58h82v52h40v310z" transform="translate(-16 10)" fill="var(--pink)"/>
+<path d="M352 58V26c0-10 5-16 12-16s12 6 12 16v32z" fill="var(--teal)" stroke="var(--ink)" stroke-width="3"/>
+<path d="M60 420V178h46v-44h62V92h84V58h82v52h40v310z" fill="var(--cream)" stroke="var(--bur)" stroke-width="7" stroke-linejoin="round"/>
+<path d="M112 258v-40a22 22 0 0144 0v40z M300 222v-40a22 22 0 0144 0v40z" fill="var(--pink)" stroke="var(--bur)" stroke-width="5"/>
+<path d="M134 196v62M112 226h44M322 160v62M300 190h44" stroke="var(--bur)" stroke-width="3"/>
+<circle cx="210" cy="130" r="14" fill="var(--mus)" stroke="var(--bur)" stroke-width="4"/>
+<path d="M282 262h84" stroke="var(--bur)" stroke-width="6"/><path d="M290 262v-18M308 262v-18M326 262v-18M344 262v-18M358 262v-18M284 244h80" stroke="var(--bur)" stroke-width="3"/>
+<rect x="74" y="280" width="84" height="18" fill="url(#st)" stroke="var(--ink)" stroke-width="3"/>
+<rect x="76" y="306" width="80" height="112" fill="var(--mus)" stroke="var(--ink)" stroke-width="4"/><rect x="88" y="318" width="56" height="88" fill="var(--org)" stroke="var(--ink)" stroke-width="3"/>
+<path d="M88 340h56M88 362h56M88 384h56M107 318v88M126 318v88" stroke="var(--ink)" stroke-width="2"/>
+<path d="M172 420V292a46 46 0 0192 0v128z" fill="var(--teal)" stroke="var(--ink)" stroke-width="4"/><path d="M188 420V296a30 30 0 0160 0v124z" fill="var(--org)" stroke="var(--ink)" stroke-width="3"/>
+<path d="M218 268v152" stroke="var(--ink)" stroke-width="2"/>
+<rect x="282" y="312" width="84" height="106" fill="var(--grn)" stroke="var(--ink)" stroke-width="4"/><path d="M282 347h84M282 382h84M310 312v106M338 312v106" stroke="var(--ink)" stroke-width="2"/>
+<rect x="30" y="418" width="380" height="12" fill="var(--ink)"/>
+<path d="M36 96l16-16 16 16-16 16z" fill="var(--org)"/><path d="M30 150a22 22 0 0144 0" fill="none" stroke="var(--bur)" stroke-width="6"/><path d="M400 150l14-14 14 14-14 14z" fill="var(--pink)"/></svg>`;
+
+const B=['var(--cream)','var(--pink)','var(--stone)','var(--grn)','var(--cream)','var(--mus)','var(--stone)'],D=['var(--bur)','var(--teal)','var(--org)','var(--bur)','var(--mus)','var(--teal)','var(--org)'],F=['var(--mus)','var(--cream)','var(--teal)','var(--mus)','var(--bur)','var(--cream)','var(--pink)'],R=['dome','cren','step','flat','cren','dome','step'],H=[150,176,160,190,150,168,182];
+const door = i => {const h=H[i],t=240-h;let roof='';
+ if(R[i]=='dome')roof=`<path d="M40 ${t}c0-22 12-36 30-36s30 14 30 36z" fill="var(--mus)" stroke="var(--ink)" stroke-width="3"/><path d="M70 ${t-36}v-12" stroke="var(--ink)" stroke-width="3"/>`;
+ if(R[i]=='step')roof=`<path d="M36 ${t}v-18h24v-14h20v14h24v18z" fill="${B[i]}" stroke="var(--ink)" stroke-width="3"/>`;
+ if(R[i]=='cren')roof=`<path d="M14 ${t}${'l8-12 8 12'.repeat(7)}" fill="var(--org)" stroke="var(--ink)" stroke-width="2.5"/>`;
+ return `<svg viewBox="0 0 140 250" aria-hidden="true"><rect x="6" y="${t+8}" width="118" height="${h-8}" fill="${i%2?'var(--org)':'var(--pink)'}"/>${roof}<rect x="14" y="${t}" width="112" height="${h}" fill="${B[i]}" stroke="var(--ink)" stroke-width="3"/><rect x="50" y="${t+18}" width="40" height="34" fill="var(--org)" stroke="var(--ink)" stroke-width="2.5"/><path d="M50 ${t+35}h40M63 ${t+18}v34M77 ${t+18}v34" stroke="var(--ink)" stroke-width="1.5"/><path d="M38 240v-52a32 32 0 0164 0v52z" fill="${F[i]}" stroke="var(--ink)" stroke-width="3"/><path d="M48 240v-50a22 22 0 0144 0v50z" fill="${D[i]}" stroke="var(--ink)" stroke-width="2.5"/><path d="M70 168v72" stroke="var(--ink)" stroke-width="1.5"/></svg>`;};
+
+const flow = steps => `<figure style="margin:0 0 18px"><svg viewBox="0 0 640 150" role="img" aria-label="Flow diagram: ${steps.join(', then ')}"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l10 5-10 5z" fill="var(--ink)"/></marker></defs>${steps.map((l,i)=>{const x=10+i*222;return `<rect x="${x+6}" y="36" width="170" height="84" rx="6" fill="var(--ink)"/><rect x="${x}" y="30" width="170" height="84" rx="6" fill="${['var(--mus)','var(--pink)','var(--grn)'][i]}" stroke="var(--ink)" stroke-width="3"/><text x="${x+85}" y="80" text-anchor="middle" font-size="19" font-weight="700" fill="oklch(29.6% .009 67.5)" font-family="DM Sans,sans-serif">${l}</text>${i<2?`<path d="M${x+182} 72h36" stroke="var(--ink)" stroke-width="3" marker-end="url(#ar)"/>`:''}`}).join('')}</svg><figcaption class="illo-note">Schematic relationships only. No pipe routes, flow rates or operating status are implied. Interpretive illustration · not a site photograph</figcaption></figure>`;
+
+const pattern = (c1,c2) => `<svg viewBox="0 0 120 120" aria-hidden="true" style="width:56px;height:56px"><rect width="120" height="120" fill="${c1}" stroke="var(--ink)" stroke-width="4"/><path d="M60 8l52 52-52 52L8 60z" fill="${c2}" stroke="var(--ink)" stroke-width="3"/><circle cx="60" cy="60" r="16" fill="var(--cream)" stroke="var(--ink)" stroke-width="3"/></svg>`;
+
+/* ---------- helpers ---------- */
+const ph = (n,cap,cls='') => `<figure class="photo ${cls}"><img src="${IMG(n)}" alt="${cap}" loading="lazy"><figcaption><b>${cap}.</b> ${credit(n)}</figcaption></figure>`;
+const pchip = p => `<span class="chip ${PATH[p][1]}">${PATH[p][0]}</span>`;
+const cchips = a => a.map(c=>`<a class="chip" href="#concepts">${CN[c]}</a>`).join('');
+const refl = a => `<ul class="refs">${a.map(k=>`<li>${REFS[k][0]}${REFS[k][1]?` <a href="${REFS[k][1]}" target="_blank" rel="noopener">Link ↗</a>`:''}</li>`).join('')}</ul>`;
+const marquee = () => {const t='HERITAGE IS ALIVE ✳ <span class="ar">القاهرة</span> ✳ LOOK AGAIN ✳ EVERY CORNER HAS A STORY ✳ CAIRO ISN\'T FINISHED YET ✳ ';return `<div class="marq" aria-hidden="true"><div>${t.repeat(6)}</div></div>`};
+const next = (href,label,txt) => `<div class="band alt"><div class="wrap row" style="justify-content:space-between"><h3 style="margin:0">${txt}</h3><a class="btn" href="#${href}">${label} →</a></div></div>`;
+const storyCard = s => `<article class="st fade" data-p="${s.path}"><div class="st-img">${ph(s.img,s.cap)}</div><div><div class="num" aria-hidden="true">${s.id}</div><div class="meta">${s.area} · ${s.id} / 07</div>${pchip(s.path)}<h3 style="font-size:clamp(30px,3.6vw,46px);margin-top:10px">${s.title}</h3><p class="q">${s.sub}</p><p>${s.sum}</p><a class="btn t" href="#story-${s.slug}">Open the story →</a></div></article>`;
+const curCard = c => `<a class="card fade" href="#curator-${c.id}" style="padding:0;overflow:hidden"><img src="${IMG(c.imgs[0][0])}" alt="" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-bottom:2px solid var(--ink)"><div style="padding:20px;border-top:10px solid ${c.col}"><span class="eb">Curator's entry</span><h3>${c.name}</h3><p class="serif" style="font-size:22px;line-height:1.2;color:var(--teal);margin-bottom:8px">${c.title}</p><p style="font-size:15px;margin:0">${c.focus}</p></div></a>`;
+
+/* ---------- pages ---------- */
+const V = {};
+V.home = () => `
+<section class="band"><div class="wrap hero">
+ <div class="fade"><span class="eb">An interactive heritage exhibition · Al-Khalifa, Cairo</span><p class="ar" style="font-size:20px;color:var(--teal);margin:0">القاهرة · الخليفة</p>
+ <h1>CAIRO <span class="s2">BEYOND THE</span>MONUMENTS</h1><span class="pill">The Stories Behind the Stones</span>
+ <p class="lead">A living archive of people, practices and places in Al-Khalifa.</p>
+ <div class="row"><a class="btn t" href="#stories">Get lost in Cairo ↗</a><a class="btn o" href="#curatorial">Look a little closer ↗</a></div>
+ <p style="margin-top:18px;font-size:14px;font-weight:700;color:var(--muted)">For students · residents · visitors</p></div>
+ <div class="art"><div class="sticker circ" style="top:-6px;right:4%">Cairo is still being written ✳</div><div class="sticker tag" style="top:34%;right:-2%">Look again · look closer</div><div class="vert" style="left:-4px;top:22%">حكايات من الشارع</div>${house()}<p class="illo-note" style="text-align:right">Interpretive illustration · not a site photograph</p></div>
+</div></section>${marquee()}
+<section class="band"><div class="wrap grid g2" style="align-items:center">
+ <div><span class="eb">Beyond the landmark</span><h2>WHAT MAKES A CITY HISTORICAL?</h2><p class="lead">A city is not historical only because old buildings survive. It is also made by the people who keep recognising, valuing and giving meaning to places.</p><p>Heritage is not a finished collection. It is a living relationship between architecture, everyday practice, memory and the future.</p><a class="btn" href="#curatorial">Read the curatorial statement →</a></div>
+ <div class="grid g2" style="grid-template-columns:repeat(2,minmax(0,1fr))">${[['The building','var(--pink)'],['The people','var(--mus)'],['The memory','var(--grn)'],['The everyday','var(--stone)']].map(([t,c])=>`<div class="card" style="background:${c}"><h3 style="margin:0">${t.toUpperCase()}</h3></div>`).join('')}</div>
+</div></section>
+<section class="band alt"><div class="wrap"><span class="eb">An interpretive street, not a geographic route</span><h2>EVERY CORNER HAS A STORY</h2><p>Seven story doors, gathered into one streetscape. Choose a door to step into its chapter.</p>
+ <div class="street">${STORIES.map((s,i)=>`<a href="#story-${s.slug}" aria-label="Story ${s.id}: ${s.title}"><span class="n">${s.id}</span><small>${s.title}</small>${door(i)}</a>`).join('')}</div>
+ <p class="illo-note">Interpretive illustration · not a site photograph</p></div></section>
+<section class="band"><div class="wrap"><span class="eb">Three pathways through Al-Khalifa</span><h2>3 AREAS. 7 STORIES. COUNTLESS MEMORIES.</h2><p>Choose a thread (faith, craft, or places in use) and follow it through architecture and everyday life.</p>
+ <div class="grid g3">${Object.entries(PATH).map(([k,[n]])=>`<a class="card" href="#stories" data-go="${k}" style="background:${PCOL[k]}"><h3>${n.toUpperCase()}</h3><p style="margin:0">${STORIES.filter(s=>s.path==k).map(s=>s.id+' '+s.title).join(' · ')}</p></a>`).join('')}</div></div></section>
+<section class="band tealb"><div class="wrap"><span class="eb">Meet the curators</span><h2>ONE ARCHIVE, THREE CLOSER LOOKS</h2><p>We built this exhibition together. Each of us also followed one thread further in a personal entry.</p><div class="grid g3" style="color:var(--ink)">${CURATORS.map(curCard).join('')}</div></div></section>
+<section class="band"><div class="wrap"><div class="row" style="justify-content:space-between;align-items:end"><div><span class="eb">From our fieldwork</span><h2 style="margin:0">PHOTOGRAPHED ON FOOT</h2></div><a class="btn" href="#gallery">Open the gallery →</a></div><div class="grid g3" style="margin-top:24px">${['alashraf-street-gate','window-grille-courtyard','mural-yellow-wall'].map(n=>{const g=GALLERY.find(x=>x[0]===n);return ph(n,g[1],'tall')}).join('')}</div></div></section>
+<section class="band dark"><div class="wrap grid g2" style="align-items:center"><div><span class="eb">Underneath the dust</span><p class="quote">What if the beauty was always there, and we simply stopped noticing it?</p></div><div>${ph('khalifa-street','Everyday life on Al-Khalifa Street')}</div></div></section>
+${next('about-conclusion','Find out','So, what makes heritage alive?')}`;
+
+V.curatorial = () => `
+<section class="band"><div class="wrap"><span class="eb">Curatorial statement</span><h1>WHY ARE WE LOOKING AGAIN?</h1><p class="lead">A question about the stories that keep a city alive.</p></div></section>
+<section class="band dark"><div class="wrap"><span class="eb">The question at the centre</span><p class="quote" style="max-width:34ch">What stories, traditions, and everyday practices keep Cairo's heritage alive, and how can historic places be restored and reimagined without compromising the identities they embody?</p><p class="ar" style="margin-top:20px;color:var(--mus)">الذاكرة · المكان · الناس</p></div></section>
+<section class="band"><div class="wrap grid g2"><div><h2>FAMILIARITY CAN MAKE BEAUTY INVISIBLE.</h2>${ph('khalifa-alley','An alley in Al-Khalifa decorated for a festival')}</div>
+ <div class="lead" style="font-size:18px"><p>A city becomes historical not by what survives from the past, but by what its people continue to recognize, value, and make meaningful. Through Al-Khalifa, this exhibition explores Cairo as a living archive where heritage resides within monumental architecture, inherited gestures, religious rituals, craftsmanship, and everyday occurrences.</p><p>Through Al-Khalifa's historic monuments, such as Al-Imam Al-Shafi'i Mausoleum, Al-Qarafa, and historic domes, alongside neighbourhood workshops and communal spaces, the exhibition uncovers how architectural preservation and human continuity can coexist. Photographs, interactive maps, and local narratives invite visitors to reconsider familiar surroundings, overlooked architectural details, and cultural value concealed under neglect and familiarity.</p><p>Rather than limiting restoration to physical intervention, this exhibition depicts its potential to reconnect communities with their heritage, while also questioning why some memories are preserved and others are left undocumented. By challenging the idea that progress requires replacing the past, the curatorial approach explores how existing heritage can shape the city's future. This exhibition captures Cairo's attempt to balance inheritance, belonging, and reinvention, testing its portrayal as a finished historical artifact.</p><p style="font-size:15px;color:var(--muted)">Leila Abozeina, Mohra Sallam, Zeina Ahmed · Dr. Yara Ashour</p></div></div></section>
+<section class="band alt"><div class="wrap"><span class="eb">Method</span><h2>HOW FIELDWORK SHAPED OUR CHOICES</h2><div style="max-width:520px;margin-bottom:26px">${ph('fieldwork-garden-path','The Old Cairo Explorers on fieldwork in Al-Khalifa')}</div><div class="grid g3">
+ <div class="card"><h3>Site visits</h3><p>Our fieldwork focuses on Al-Khalifa Street, al-Hattaba and the Shafi'i cemetery as places in use, not just facades. Each story ends with notes on what to document and verify on site.</p></div>
+ <div class="card"><h3>Ethics of documentation</h3><p>Photograph only permitted details. Ask permission for portraits, interiors and personal accounts. Never reproduce private letters left at the shrine.</p></div>
+ <div class="card"><h3>Sources</h3><p>We used each source for the kind of evidence it actually provides: community projects, theses, surveys, conservation archives and UNESCO documents.</p><a href="#research">See the research →</a></div></div></div></section>
+<section class="band"><div class="wrap"><span class="eb">Three pathways</span><h2>WHAT THE SEVEN STORIES REVEAL</h2><div class="grid g3">
+ <div class="card" style="background:var(--pink)"><h3>FAITH &amp; MEMORY</h3><p class="meta">Mausoleum · cemetery · mawlid</p><p>Worship and remembrance give buildings and streets social meaning.</p></div>
+ <div class="card" style="background:var(--mus)"><h3>CRAFT &amp; LEARNING</h3><p class="meta">Pearl inlay · community quilt</p><p>Skills and memories travel through neighbours, workshops and collaboration.</p></div>
+ <div class="card" style="background:var(--grn)"><h3>PLACES IN USE</h3><p class="meta">Heritage park · Al-Saliba House</p><p>Conservation can connect historic buildings to new practical uses.</p></div></div>
+ <div class="box t" style="margin-top:30px"><b>Our guiding sub-question:</b> How do the people of al-Khalifa sustain heritage through everyday practices, and how do conservation and urban change affect their ability to continue?</div></div></section>
+${next('stories','Walk into the stories','Seven stories, three pathways.')}`;
+
+V.stories = () => `
+<section class="band" style="padding-bottom:10px"><div class="wrap"><span class="eb">Three areas · seven stories</span><div class="row" style="justify-content:space-between;align-items:end"><div><h1>AROUND THE NEXT CORNER</h1><p class="lead">Choose a pathway through architecture, practice, memory, and places in use.</p></div><p class="ar" style="font-size:60px;color:var(--teal);margin:0;line-height:1">حكايات</p></div>
+<p class="meta">Al-Khalifa Street · Al-Hattaba · Al-Imam al-Shafi'i Cemetery</p>
+<div class="row" role="group" aria-label="Filter stories by pathway" id="flt"><button class="chip" data-f="all" aria-pressed="true">All stories</button>${Object.entries(PATH).map(([k,[n]])=>`<button class="chip" data-f="${k}" aria-pressed="false">${n}</button>`).join('')}<span id="cnt" class="meta" style="margin:0 0 6px 8px" aria-live="polite">7 chapters in view</span></div></div></section>
+<section class="band" style="padding-top:10px"><div class="wrap" id="slist">${STORIES.map(storyCard).join('')}</div></section>
+${next('gallery','Open the gallery','Eight photographs from our fieldwork.')}`;
+
+V.story = s => {const i=STORIES.indexOf(s),p=STORIES[(i+6)%7],n=STORIES[(i+1)%7],c=s.curator&&CBY[s.curator];return `
+<section class="band" style="background:${PCOL[s.path]}"><div class="wrap"><a href="#stories" style="font-weight:700">← All stories</a><div class="row" style="margin-top:16px;gap:20px;align-items:end"><div class="num" style="color:var(--bur)">${s.id}</div><div><div class="meta" style="color:var(--ink)">${s.area} · ${PATH[s.path][0]}</div><h1 style="font-size:clamp(40px,6vw,80px);margin:0">${s.title}</h1></div></div><p class="serif" style="font-size:clamp(24px,2.8vw,34px);color:var(--ink);margin:12px 0 0">${s.sub}</p></div></section>
+<section class="band"><div class="wrap dt"><div>
+ ${ph(s.img,s.cap)}<h2 style="margin-top:36px">THE STORY</h2>${s.story.map(t=>`<p class="lead" style="font-size:18px">${t}</p>`).join('')}<div class="box t"><span class="eb">Our analysis</span><p style="margin:0">${s.analysis}</p></div>
+ ${s.flow?flow(s.flow):''}${s.img2?ph(s.img2,s.cap2):''}
+ <div class="box o" style="margin-top:28px"><span class="eb">The question we asked</span><p class="serif" style="font-size:26px;line-height:1.2;margin:0">${s.q}</p></div></div>
+ <aside><div class="card" style="background:var(--mus);margin-bottom:22px"><span class="eb">Key date / key idea</span><h3 style="margin:0 0 6px">${s.key[0]}</h3><p style="margin:0">${s.key[1]}</p></div>
+ <div class="card" style="margin-bottom:22px"><span class="eb">Course concepts</span>${cchips(s.concepts)}</div>
+ <div class="card s" style="margin-bottom:22px"><span class="eb">Fieldwork notes</span><p style="margin:0">${s.field}</p></div>
+ ${c?`<a class="card" href="#curator-${c.id}" style="background:${c.col};margin-bottom:22px"><span class="eb">Curator's entry</span><h3 style="margin:0">${c.name}: ${c.title} →</h3></a>`:''}
+ <div class="card"><span class="eb">References</span>${refl(s.refs)}</div></aside></div>
+ <nav class="wrap pn" aria-label="Story navigation"><a href="#story-${p.slug}"><span>← Previous</span>${p.id} ${p.title}</a><a href="#story-${n.slug}" style="text-align:right"><span>Next →</span>${n.id} ${n.title}</a></nav></section>`;};
+
+const PLACES=[['Garden City',150,190],['Al-Sayyida Zaynab',310,140],['Ibn Tulun Mosque',330,330],['Al-Sayyida Ruqayya Shrine',470,400,1],['Shajar al-Durr Dome',585,385],['Al-Sayyida Nafisa Shrine',480,480,1],['Cairo Citadel',760,300],['Al-Azhar Park',820,80],["Al-Shafi'i Dome",590,530,1],['Al-Muqattam',900,470]];
+const PINS={ '01':[650,565],'02':[740,530],'03':[505,330],'04':[735,170],'05':[790,205],'06':[560,445],'07':[455,255]};
+V.gallery = () => `
+<section class="band"><div class="wrap grid g2" style="align-items:end"><div><span class="eb">Exhibition gallery · eight photographs</span><h1>WHAT WE SAW ON FOOT</h1></div><p class="lead">These photographs were taken by the three of us during our fieldwork in Al-Khalifa. Each one is paired with a short note on what it shows and why we kept it.</p></div></section>
+<section class="band alt"><div class="wrap gal">${GALLERY.map(([n,t,cap,txt],i)=>`<article class="gitem"><figure class="photo tall"><img src="${IMG(n)}" alt="${cap}" loading="lazy"><figcaption><b>${cap}</b> ${credit(n)}.</figcaption></figure><div class="num" style="font-size:40px;margin-top:16px">${String(i+1).padStart(2,'0')}</div><h3>${t}</h3><p style="margin:0">${txt}</p></article>`).join('')}</div></section>
+${next('map','Open the map','See where each story happens.')}`;
+
+V.map = () => `
+<section class="band" style="padding-bottom:14px"><div class="wrap"><span class="eb">Interpretive map · not to scale</span><h1>DISCOVER THE MAP</h1><p class="lead">Al-Khalifa sits between the Nile, the Citadel and the Southern Cemetery. Click a numbered pin to open its story.</p>
+<div class="legend">${Object.entries(PATH).map(([k,[n]])=>`<span><i style="background:${PCOL[k]}"></i>${n}</span>`).join('')}</div></div></section>
+<section class="band" style="padding-top:14px"><div class="wrap mapw"><div><svg viewBox="0 0 1000 640" role="img" aria-label="Interpretive map of Al-Khalifa with seven numbered story pins">
+<rect width="1000" height="640" fill="var(--cream)"/>
+<path d="M60 0c40 120-30 220 20 340s-10 200 30 300H0V0z" fill="var(--teal)" opacity=".85"/><text x="22" y="330" fill="oklch(95% .015 90)" font-family="Anton" font-size="28" transform="rotate(-90 40 330)">NILE</text>
+<path d="M880 0h120v640H860c40-120-10-200 30-320S850 100 880 0z" fill="var(--stone)"/>
+<ellipse cx="770" cy="190" rx="120" ry="70" fill="var(--mus)" opacity=".45" stroke="var(--ink)" stroke-dasharray="8 6" stroke-width="2"/><text x="690" y="130" font-family="Anton" font-size="22" fill="oklch(41% .1 17)">AL-HATTABA</text>
+<ellipse cx="660" cy="560" rx="170" ry="70" fill="var(--pink)" opacity=".5" stroke="var(--ink)" stroke-dasharray="8 6" stroke-width="2"/><text x="520" y="625" font-family="Anton" font-size="22" fill="oklch(41% .1 17)">AL-IMAM AL-SHAFI'I CEMETERY</text>
+<path d="M500 150C520 260 540 360 560 470" stroke="var(--grn)" stroke-width="46" fill="none" stroke-linecap="round" opacity=".55"/>
+<path d="M500 150C520 260 540 360 560 470" stroke="var(--bur)" stroke-width="6" fill="none"/><text x="525" y="170" font-family="Anton" font-size="20" fill="oklch(41% .1 17)" transform="rotate(78 525 170)">AL-KHALIFA STREET</text>
+<path d="M360 280L660 250" stroke="var(--bur)" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/><text x="580" y="240" font-size="14" font-weight="700" fill="oklch(29.6% .009 67.5)" font-family="DM Sans">Al-Saliba Street</text>
+<path d="M200 0L470 150M560 470L620 640" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 6"/><text x="240" y="40" font-size="13" fill="oklch(45% .012 67.5)" font-family="DM Sans">to Downtown / Al-Muizz</text>
+${PLACES.map(([n,x,y,e])=>`<g><rect x="${x-6}" y="${y-6}" width="12" height="12" fill="var(--ink)" transform="rotate(45 ${x} ${y})"/><text x="${e?x-12:x+12}" text-anchor="${e?'end':'start'}" y="${y+5}" font-size="14" font-weight="600" fill="oklch(29.6% .009 67.5)" font-family="DM Sans">${n}</text></g>`).join('')}
+${STORIES.map(s=>{const [x,y]=PINS[s.id];return `<g class="pin" tabindex="0" role="button" data-pin="${s.id}" aria-label="Story ${s.id}: ${s.title}"><circle cx="${x}" cy="${y}" r="22" fill="${PCOL[s.path]}" stroke="var(--ink)" stroke-width="3"/><text x="${x}" y="${y+6}" text-anchor="middle" font-family="Anton" font-size="18" fill="oklch(29.6% .009 67.5)">${s.id}</text></g>`}).join('')}
+</svg><p class="illo-note">Interpretive map: positions are approximate and not to scale. Not a site photograph.</p></div>
+<div id="mcard" aria-live="polite"></div></div></section>
+<section class="band alt"><div class="wrap"><h2>ALL SEVEN PLACES</h2><ol style="padding-left:20px">${STORIES.map(s=>`<li style="margin-bottom:8px"><a href="#story-${s.slug}"><b>${s.title}</b></a>, ${s.area} (${PATH[s.path][0]})</li>`).join('')}</ol></div></section>
+${next('concepts','See the concepts','The ideas that link the places.')}`;
+const mapCard = id => {const s=SBY[id];return `<div class="card fade" style="padding:0;overflow:hidden"><img src="${IMG(s.img)}" alt="${s.cap}" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-bottom:2px solid var(--ink)"><div style="padding:20px"><div class="meta">${s.id} · ${s.area}</div>${pchip(s.path)}<h3>${s.title}</h3><p class="serif" style="font-size:20px;color:var(--teal)">${s.sub}</p><a class="btn t" href="#story-${s.slug}">Open the story →</a></div></div>`};
+
+V.concepts = () => `
+<section class="band"><div class="wrap"><span class="eb">Course concepts</span><h1>THE VOCABULARY OF LIVING HERITAGE</h1><p class="lead">Seven concepts link the built environment with human experience. Each card shows where it appears in the archive.</p></div></section>
+<section class="band alt"><div class="wrap grid g3">${CONCEPTS.map(([k,n,d],i)=>`<div class="card fade" id="c-${k}"><div class="row" style="gap:14px;align-items:center">${pattern(['var(--pink)','var(--mus)','var(--grn)','var(--teal)','var(--org)','var(--stone)','var(--pink)'][i],['var(--mus)','var(--org)','var(--teal)','var(--mus)','var(--pink)','var(--grn)','var(--teal)'][i])}<h3 style="margin:0">${i+1}. ${n}</h3></div><p style="margin-top:12px">${d}</p><p style="font-size:14px;margin:0"><b>In the archive:</b> ${STORIES.filter(s=>s.concepts.includes(k)).map(s=>`<a href="#story-${s.slug}">${s.title}</a>`).join(', ')}</p></div>`).join('')}
+<div class="card" style="background:var(--bur);color:var(--cream)"><h3 style="color:var(--mus)">Heritage evolves with its communities.</h3><p style="margin:0">Together, these ideas move the archive beyond dates and styles towards people and use.</p></div></div></section>
+<section class="band"><div class="wrap"><span class="eb">Continuity depends on people</span><h2>THREE QUESTIONS WE ASK OF EVERY CASE</h2><div class="grid g3">
+<div class="card"><span class="eb">Conservation / use</span><p class="serif" style="font-size:22px;line-height:1.25;margin:0">Does an intervention help existing users maintain their relationship with a place?</p></div>
+<div class="card"><span class="eb">Adaptation / continuity</span><p class="serif" style="font-size:22px;line-height:1.25;margin:0">Which changes keep buildings and skills meaningful, and which weaken them?</p></div>
+<div class="card"><span class="eb">Recognition / representation</span><p class="serif" style="font-size:22px;line-height:1.25;margin:0">Whose histories enter the archive, and whose voices are harder to access?</p></div></div>
+<div class="box" style="margin-top:28px">UNESCO's 2026 Historic Cairo decision calls for coordinated conservation, management plans and assessment of transport proposals. This is wider context, not proof of a threat to every case.</div></div></section>
+${next('curators','Meet the curators','Three personal entries inside one archive.')}`;
+
+V.curators = () => `
+<section class="band"><div class="wrap grid g2" style="align-items:end"><div><span class="eb">Our curators</span><h1>ONE QUESTION, THREE PLACES TO STAND</h1></div><p class="lead">Cairo Beyond the Monuments was researched, written and designed together. Each of us also followed one thread further on our own. These three entries show how one question, <span class="serif">what keeps Cairo's heritage alive?</span>, looks different depending on where you stand: at a shrine, beside a workbench, or inside a restored house.</p></div></section>
+<section class="band alt"><div class="wrap grid g3">${CURATORS.map(curCard).join('')}</div></section>
+${next('research','Open the research','The sources behind every entry.')}`;
+
+V.curator = c => {const others=CURATORS.filter(x=>x!==c);return `
+<section class="band" style="background:${c.col}"><div class="wrap"><a href="#curators" style="font-weight:700">← All curators</a><span class="eb" style="margin-top:18px">Curator, MLZ · ${c.focus}</span><h1 style="font-size:clamp(44px,7vw,92px);margin:0">${c.name.toUpperCase()}</h1><p class="serif" style="font-size:clamp(28px,3.4vw,44px);color:var(--ink);margin:8px 0 0">${c.title}</p></div></section>
+<section class="band"><div class="wrap dt"><div><span class="eb">My response to the archive's question</span>${c.resp.map(t=>`<p class="lead">${t}</p>`).join('')}
+ <h2 style="margin-top:30px">WHAT I LOOKED AT CLOSELY</h2>${c.look.map(t=>`<p>${t}</p>`).join('')}
+ <div class="grid g2" style="margin-top:20px">${c.imgs.map(([n,cap])=>ph(n,cap)).join('')}</div></div>
+ <aside><div class="card" style="background:var(--bur);color:var(--cream);margin-bottom:22px"><span class="eb">Why it matters</span><p class="quote" style="font-size:28px;color:var(--mus)">${c.why}</p></div>
+ <div class="card" style="margin-bottom:22px"><span class="eb">Concepts</span>${cchips(c.concepts)}</div>
+ <div class="card s" style="margin-bottom:22px"><span class="eb">Related stories</span>${c.stories.map(id=>`<p style="margin:0 0 8px"><a href="#story-${SBY[id].slug}"><b>${id}</b> ${SBY[id].title}</a></p>`).join('')}</div>
+ <div class="card"><span class="eb">References</span>${refl(c.refs)}</div></aside></div></section>
+<section class="band alt"><div class="wrap"><span class="eb">Other curators' entries</span><div class="grid g2">${others.map(curCard).join('')}</div></div></section>`;};
+
+V.research = () => `
+<section class="band"><div class="wrap"><span class="eb">Research foundation</span><h1>WHERE THE EVIDENCE COMES FROM</h1><p class="lead">We used each source for the kind of evidence it actually provides.</p></div></section>
+<section class="band alt"><div class="wrap grid g3">${[['Athar Lina','Local histories, named artisans and project documentation.'],['Abdelkader (AUC, 2020)','Participatory conservation, community empowerment and economic activity.'],['El-Barbary et al. (2025)','Sense of place, attitudes and conservation intentions; more than 200 questionnaires.'],['Abdelsalam (EES, 2025)',"Women's heritage perceptions through photo discussion and collage mapping."],["ARCE / May al-Ibrashy",'Mausoleum conservation, excavation and archival documentation.'],['UNESCO / El Kadi & Bonnamy / Lefebvre','Living heritage, historic urban fabric, the necropolis and socially produced space.']].map(([t,d])=>`<div class="card"><h3>${t}</h3><p style="margin:0">${d}</p></div>`).join('')}</div></section>
+<section class="band"><div class="wrap grid g2"><div class="box t"><span class="eb">Fieldwork ethics</span><p style="margin:0">Our rules: photograph only permitted details, ask before recording portraits, interiors or personal accounts, attribute devotional practices to their communities, and never reproduce private letters.</p></div><div class="box o"><span class="eb">Accessibility</span><p style="margin:0">Text meets WCAG contrast guidance, every photograph has alternative text, and drawings are labelled as interpretive illustrations.</p></div></div></section>
+<section class="band"><div class="wrap"><span class="eb">Field observations</span><h2>WHAT THE WALK TAUGHT US</h2><div class="grid g2" style="align-items:start"><div class="grid" style="grid-template-columns:1fr 1fr">${ph('old-wooden-door','A carved door in a weathered facade','tall')}${ph('mashrabiya-facade','Mashrabiya above a working street','tall')}</div>
+<ul class="lead" style="font-size:17px;margin:0;padding-left:20px"><li style="margin-bottom:12px">Historic fabric and daily life share the same streets. Mashrabiyas, carved doors and domes sit above shops, motorcycles and apartment blocks rather than behind fences.</li><li style="margin-bottom:12px">Many of the richest details are unmarked. Doors, grilles and facades carry no labels, so noticing them depends on slowing down.</li><li style="margin-bottom:12px">The district's monuments also live on as images. Murals on public walls repeat its domes and minarets, sometimes next to a human face.</li><li>Green and shaded spaces change how the area is used, as places to stop as well as routes to pass through.</li></ul></div>
+<p style="margin-top:18px"><a href="#gallery">See all eight fieldwork photographs →</a></p></div></section>
+<section class="band alt" id="sources"><div class="wrap"><h2>SOURCES &amp; CREDITS</h2><p>References follow APA 7th edition. In-text citations across the site link here.</p><ul class="src">${Object.keys(REFS).sort((a,b)=>REFS[a][0].replace(/<[^>]+>|al-/g,'').localeCompare(REFS[b][0].replace(/<[^>]+>|al-/g,''))).map(k=>`<li>${REFS[k][0]}${REFS[k][1]?` <a href="${REFS[k][1]}" target="_blank" rel="noopener">${REFS[k][1].replace(/^https?:\/\//,'').slice(0,60)}</a>`:''}</li>`).join('')}</ul>
+<h2 style="margin-top:40px">IMAGE CREDITS</h2><p>All photographs on this site are credited to the authors (the Old Cairo Explorers, MLZ).</p><table class="stack" style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left">Image</th><th style="text-align:left">Credit</th></tr></thead><tbody>${[...new Set(STORIES.flatMap(s=>[[s.img,s.cap],s.img2?[s.img2,s.cap2]:null]).filter(Boolean).concat([['khalifa-street','Everyday life on Al-Khalifa Street']],CURATORS.flatMap(c=>c.imgs),GALLERY.map(g=>[g[0],g[1]])).map(JSON.stringify))].filter((j,i,a)=>a.findIndex(x=>JSON.parse(x)[0]===JSON.parse(j)[0])===i).map(j=>{const [n,c]=JSON.parse(j);return `<tr><td style="padding:8px 0;border-bottom:1px solid #0002">${c}</td><td style="padding:8px 0;border-bottom:1px solid #0002">${credit(n)}</td></tr>`}).join('')}</tbody></table>
+<p class="illo-note">All drawings and the map are interpretive illustrations made for this site, not site photographs.</p></div></section>
+${next('about','About the project','Who made this, and why it matters.')}`;
+
+V.about = () => `
+<section class="band"><div class="wrap grid g2" style="align-items:center"><div><span class="eb">About the project</span><h1>MADE BY THE OLD CAIRO EXPLORERS</h1><p class="meta" style="margin-top:-6px">a.k.a. MLZ</p><p class="lead">Cairo Beyond the Monuments is our final project for a course on Cairo's heritage, taught by Dr. Yara Ashour. It is written for students, residents and visitors.</p><p>The whole site is collective group work. Inside it, each of us has a personal curator's entry.</p></div><div class="art" style="max-width:420px;justify-self:center">${house()}</div></div></section>
+<section class="band alt"><div class="wrap"><h2>THE TEAM</h2><div class="grid g3">${CURATORS.map(curCard).join('')}</div></div></section>
+<section class="band"><div class="wrap"><h2>HOW TO USE THIS SITE</h2><div class="grid g4">${[['Start with the question','The Curatorial page sets out the argument.','curatorial'],['Follow a pathway','Filter the seven stories by faith, craft or places in use.','stories'],['Find it on the map','Pins place each story in Al-Khalifa.','map'],['Read the evidence','Concepts and sources sit behind every claim.','research']].map(([t,d,h],i)=>`<a class="card" href="#${h}"><div class="num" style="font-size:48px">${i+1}</div><h3>${t}</h3><p style="margin:0">${d}</p></a>`).join('')}</div>
+<p style="margin-top:20px">Design logic: one clear question at the top, three colour-coded pathways, large type for hierarchy, photographs for evidence and drawings for interpretation, and a "next" link at the end of every page so the story flows.</p></div></section>
+<section class="band dark" id="about-conclusion"><div class="wrap"><span class="eb">Conclusion · why this archive matters</span><p class="quote" style="font-size:clamp(32px,4.4vw,60px);max-width:22ch">A construction date tells us when a place was built. A lived story tells us why it still matters.</p>
+<div class="grid g2" style="margin-top:30px"><p class="lead">The archive connects Cairo's physical heritage to its people: those who worship, make, remember, teach, repair and adapt. It preserves different perspectives rather than presenting one neighbourhood as representative of all Cairo.</p><div class="card" style="background:var(--mus);color:var(--ink)"><span class="eb">The question we leave you with</span><p class="serif" style="font-size:28px;line-height:1.2;margin:0">Whose version of Cairo becomes the familiar national image?</p></div></div></div></section>
+<section class="band"><div class="wrap row" style="justify-content:space-between"><div><span class="eb">Share this exhibition</span><h3 style="margin:0">Scan or copy the link to visit later.</h3></div><button class="btn" id="copy">Copy link</button></div></section>`;
+
+/* ---------- router ---------- */
+const navl=document.getElementById('navl'),nav=document.getElementById('nav'),bg=document.getElementById('burger'),main=document.getElementById('main');
+navl.innerHTML=PAGES.map(([h,n])=>`<li><a href="#${h}" data-h="${h}">${n}</a></li>`).join('');
+document.getElementById('fnav').innerHTML=PAGES.map(([h,n])=>`<a href="#${h}">${n}</a>`).join('');
+bg.addEventListener('click',()=>{const o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+let pendingFilter=null;
+function render(){
+ let h=(location.hash||'#home').slice(1),html,sec=h,anchor=null;
+ if(h==='about-conclusion'){h='about';sec='about';anchor='about-conclusion'}
+ if(h.startsWith('story-')){const s=STORIES.find(x=>'story-'+x.slug===h);html=s?V.story(s):null;sec='stories';document.title=s?s.title+' · Cairo Beyond the Monuments':document.title}
+ else if(h.startsWith('curator-')){const c=CBY[h.slice(8)];html=c?V.curator(c):null;sec='curators';if(c)document.title=c.name+' · Cairo Beyond the Monuments'}
+ else if(V[h]&&!['story','curator'].includes(h)){html=V[h]();document.title=(PAGES.find(p=>p[0]===h)||['','Home'])[1]+' · Cairo Beyond the Monuments'}
+ if(!html){html=V.home();sec='home'}
+ main.innerHTML=html;
+ navl.querySelectorAll('a').forEach(a=>a.dataset.h===sec?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ nav.classList.remove('open');bg.setAttribute('aria-expanded','false');
+ if(anchor){const el=document.getElementById(anchor);el&&el.scrollIntoView()}else window.scrollTo(0,0);
+ main.focus({preventScroll:true});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+ main.querySelectorAll('.band .card,.band .photo,.band h2,.st,.box').forEach(el=>{if(!el.closest('.hero')){el.classList.add('rv');io.observe(el)}});
+ if(sec==='stories'&&!h.startsWith('story-')){setupFilter();if(pendingFilter){applyFilter(pendingFilter);pendingFilter=null}}
+ if(h==='map'){const mc=document.getElementById('mcard');mc.innerHTML=mapCard('01');main.querySelectorAll('.pin').forEach(p=>{const go=()=>mc.innerHTML=mapCard(p.dataset.pin);p.addEventListener('click',go);p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})})}
+ main.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>{pendingFilter=a.dataset.go}));
+ const cp=document.getElementById('copy');if(cp)cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);cp.textContent='Link copied'}catch(e){cp.textContent='Copy from the address bar'}});
+}
+function applyFilter(f){document.querySelectorAll('#flt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));let n=0;document.querySelectorAll('#slist .st').forEach(e=>{const on=f==='all'||e.dataset.p===f;e.hidden=!on;if(on)n++});document.getElementById('cnt').textContent=n+' chapter'+(n>1?'s':'')+' in view'}
+function setupFilter(){document.querySelectorAll('#flt button').forEach(b=>b.addEventListener('click',()=>applyFilter(b.dataset.f)))}
+window.addEventListener('hashchange',render);render();
+}
+</script>
+</body>
+</html>
